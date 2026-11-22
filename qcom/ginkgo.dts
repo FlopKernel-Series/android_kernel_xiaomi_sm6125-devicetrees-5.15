@@ -1,0 +1,12 @@
+/dts-v1/;
+
+#include "trinket.dtsi"
+#include "ginkgo-common.dtsi"
+
+/ {
+	model = "Xiaomi Redmi Note 8 / 8T";
+	compatible = "xiaomi,ginkgo", "xiaomi,willow", "qcom,trinket";
+	qcom,msm-name = "trinket";
+	qcom,msm-id = <394 0x10000>;
+	qcom,board-id = <34 0>;
+};
