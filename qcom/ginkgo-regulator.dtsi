@@ -1,3 +1,12 @@
+/* Unused on this board. */
+&pm8008_8 {
+	status = "disabled";
+};
+
+&pm8008_9 {
+	status = "disabled";
+};
+
 &rpm_bus {
 	rpm-regulator-ldoa14 {
 		status = "okay";
