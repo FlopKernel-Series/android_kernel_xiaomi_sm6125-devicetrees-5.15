@@ -3,3 +3,8 @@
 #include "ginkgo-storage.dtsi"
 #include "ginkgo-usb.dtsi"
 #include "ginkgo-led.dtsi"
+
+&qcom_cedev {
+	interrupts = <0 247 4>;
+};
+
