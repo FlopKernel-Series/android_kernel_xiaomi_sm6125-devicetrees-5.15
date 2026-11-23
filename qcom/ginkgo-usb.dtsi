@@ -1,8 +1,9 @@
 &usb0 {
 	status = "okay";
+	qcom,disable-dev-mode-pm;
 
 	dwc3@4e00000 {
-		usb-phy = <&qusb_phy0>, <&usb_nop_phy>;
+		usb-phy = <&qusb_phy0>, <&usb_qmp_phy>;
 		maximum-speed = "high-speed";
 		dr_mode = "peripheral";
 		/delete-property/ usb-role-switch;
@@ -24,5 +25,5 @@
 };
 
 &usb_qmp_phy {
-	status = "disabled";
+	status = "okay";
 };
