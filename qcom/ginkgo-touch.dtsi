@@ -1,0 +1,42 @@
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+
+&qupv3_se2_spi {
+	compatible = "qcom,geni-spi";
+	clock-names = "se";
+	pinctrl-1 = <&qupv3_se2_spi_active>;
+	/delete-property/ dmas;
+	interconnect-names = "qup-core", "qup-config", "qup-memory";
+	/delete-property/ dma-names;
+	status = "okay";
+
+	touchscreen@0 {
+		compatible = "novatek,nt36672a-ts";
+		reg = <0>;
+		spi-max-frequency = <8000000>;
+		interrupts-extended = <&tlmm 88 IRQ_TYPE_EDGE_RISING>;
+		reset-gpios = <&tlmm 87 GPIO_ACTIVE_LOW>;
+		vcc-supply = <&lcdb_ldo_vreg>;
+		iovcc-supply = <&pm6125_l9>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&touch_int_default>;
+	};
+};
+
+&tlmm {
+	pmx_touch_int {
+		touch_int_default: touch_int_default {
+			mux {
+				pins = "gpio88";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio88";
+				drive-strength = <2>;
+				bias-pull-up;
+				input-enable;
+			};
+		};
+	};
+};
