@@ -1,0 +1,154 @@
+#include "trinket-sde.dtsi"
+#include "dsi-panel-nt36672a-tianma-fhd-video.dtsi"
+
+&dispcc {
+	clocks = <&rpmcc RPM_SMD_XO_CLK_SRC>,
+		 <&gcc GCC_DISP_GPLL0_DIV_CLK_SRC>,
+		 <&mdss_dsi0_pll BYTE0_MUX_CLK>,
+		 <&mdss_dsi0_pll PIX0_MUX_CLK>;
+	clock-names = "bi_tcxo", "gpll0",
+			"dsi0_phy_pll_out_byteclk",
+			"dsi0_phy_pll_out_dsiclk";
+};
+
+&soc {
+	dsi_panel_pwr_supply: dsi_panel_pwr_supply {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		qcom,panel-supply-entry@0 {
+			reg = <0>;
+			qcom,supply-name = "vddio";
+			qcom,supply-min-voltage = <1800000>;
+			qcom,supply-max-voltage = <1800000>;
+			qcom,supply-enable-load = <62000>;
+			qcom,supply-disable-load = <80>;
+			qcom,supply-post-on-sleep = <1>;
+			qcom,supply-pre-off-sleep = <15>;
+		};
+
+		qcom,panel-supply-entry@1 {
+			reg = <1>;
+			qcom,supply-name = "lab";
+			qcom,supply-min-voltage = <4600000>;
+			qcom,supply-max-voltage = <6000000>;
+			qcom,supply-enable-load = <100000>;
+			qcom,supply-disable-load = <100>;
+			qcom,supply-pre-off-sleep = <10>;
+			qcom,supply-post-on-sleep = <3>;
+		};
+
+		qcom,panel-supply-entry@2 {
+			reg = <2>;
+			qcom,supply-name = "ibb";
+			qcom,supply-min-voltage = <4600000>;
+			qcom,supply-max-voltage = <6000000>;
+			qcom,supply-enable-load = <100000>;
+			qcom,supply-disable-load = <100>;
+			qcom,supply-pre-off-sleep = <4>;
+		};
+	};
+
+	sde_dsi: qcom,dsi-display-primary {
+		compatible = "qcom,dsi-display";
+		label = "primary";
+
+		qcom,dsi-ctrl = <&mdss_dsi0>;
+		qcom,dsi-phy = <&mdss_dsi_phy0>;
+
+		pinctrl-names = "panel_active", "panel_suspend";
+		pinctrl-0 = <&sde_dsi_active &sde_te_active>;
+		pinctrl-1 = <&sde_dsi_suspend &sde_te_suspend>;
+
+		qcom,platform-te-gpio = <&tlmm 89 0>;
+		qcom,panel-te-source = <0>;
+
+		qcom,mdp = <&mdss_mdp>;
+		qcom,dsi-default-panel = <&dsi_nt36672a_tianma_vid_display>;
+
+		clocks = <&mdss_dsi0_pll BYTE0_MUX_CLK>,
+			 <&mdss_dsi0_pll PIX0_MUX_CLK>;
+		clock-names = "pll_byte_clk0", "pll_dsi_clk0";
+
+		vddio-supply = <&L9A>;
+		lab-supply = <&lcdb_ldo_vreg>;
+		ibb-supply = <&lcdb_ncp_vreg>;
+	};
+};
+
+&mdss_mdp {
+	connectors = <&sde_dsi &smmu_sde_unsec &smmu_sde_sec>;
+};
+
+&tlmm {
+	pmx_sde {
+		sde_dsi_active: sde_dsi_active {
+			mux {
+				pins = "gpio90";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio90";
+				drive-strength = <8>;	/* 8 mA */
+				bias-disable;		/* no pull */
+			};
+		};
+
+		sde_dsi_suspend: sde_dsi_suspend {
+			mux {
+				pins = "gpio90";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio90";
+				drive-strength = <2>;	/* 2 mA */
+				bias-pull-down;		/* PULL DOWN */
+			};
+		};
+	};
+
+	pmx_sde_te {
+		sde_te_active: sde_te_active {
+			mux {
+				pins = "gpio89";
+				function = "mdp_vsync";
+			};
+
+			config {
+				pins = "gpio89";
+				drive-strength = <2>;	/* 2 mA */
+				bias-pull-down;		/* PULL DOWN */
+			};
+		};
+
+		sde_te_suspend: sde_te_suspend {
+			mux {
+				pins = "gpio89";
+				function = "mdp_vsync";
+			};
+
+			config {
+				pins = "gpio89";
+				drive-strength = <2>;	/* 2 mA */
+				bias-pull-down;		/* PULL DOWN */
+			};
+		};
+	};
+};
+
+/* External backlight driver: KTD3136 on blsp i2c instance 2. */
+&qupv3_se1_i2c {
+	status = "okay";
+	compatible = "qcom,geni-i2c";
+	clock-names = "se";
+
+	led-controller@36 {
+		compatible = "ktd,ktd3136";
+		reg = <0x36>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		i2c-pull-up;
+	};
+};

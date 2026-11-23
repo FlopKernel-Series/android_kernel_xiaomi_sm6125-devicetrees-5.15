@@ -4,6 +4,7 @@
 #include "ginkgo-touch.dtsi"
 #include "ginkgo-usb.dtsi"
 #include "ginkgo-led.dtsi"
+#include "display/display/ginkgo-sde-display.dtsi"
 
 &qcom_cedev {
 	interrupts = <0 247 4>;
