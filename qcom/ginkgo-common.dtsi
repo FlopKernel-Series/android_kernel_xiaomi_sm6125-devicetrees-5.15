@@ -24,3 +24,7 @@
 	regulator-always-on;
 	regulator-boot-on;
 };
+
+&skin_therm_default {
+	pins = "gpio2";
+};
