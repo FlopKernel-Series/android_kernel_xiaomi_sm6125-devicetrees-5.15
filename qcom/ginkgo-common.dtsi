@@ -28,3 +28,7 @@
 &skin_therm_default {
 	pins = "gpio2";
 };
+
+&{/chosen} {
+	bootargs = "firmware_class.path=/vendor/firmware";
+};
