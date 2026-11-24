@@ -25,6 +25,9 @@
 		novatek,swrst-n8-addr = <0x03f0fe>;
 		novatek,spi-rd-fast-addr = <0x03f310>;
 
+		panel = <&dsi_ft8719_huaxing_vid_display>,
+			<&dsi_nt36672a_tianma_vid_display>;
+
 		touch_vddio-supply = <&pm6125_l9>;
 
 		pinctrl-names = "default";
