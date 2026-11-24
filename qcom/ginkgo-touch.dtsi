@@ -11,9 +11,14 @@
 	status = "okay";
 
 	touchscreen@0 {
-		compatible = "novatek,NVT-ts-spi";
+		compatible = "focaltech,fts", "novatek,NVT-ts-spi";
 		reg = <0>;
 		spi-max-frequency = <8000000>;
+
+		focaltech,reset-gpio = <&tlmm 87 0x01>;
+		focaltech,irq-gpio = <&tlmm 88 0x02>;
+		focaltech,max-touch-number = <10>;
+		focaltech,display-coords = <0 0 1080 2340>;
 
 		novatek,reset-gpio = <&tlmm 87 0x00>;
 		novatek,irq-gpio = <&tlmm 88 0x2001>;
