@@ -36,7 +36,9 @@
 		qcom,mdss-dsi-dma-trigger = "trigger_sw";
 		qcom,mdss-dsi-mdp-trigger = "none";
 		qcom,mdss-dsi-lp11-init;
-		qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_external";
+		qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+		pwms = <&pm6125_pwm 0 0>;
+		qcom,bl-pmic-pwm-period-usecs = <0x64>;
 		qcom,mdss-dsi-bl-min-level = <1>;
 		qcom,mdss-dsi-bl-max-level = <2047>;
 		qcom,mdss-brightness-max-level = <2047>;
@@ -46,8 +48,8 @@
 		qcom,mdss-pan-physical-height-dimension = <145>;
 		qcom,platform-reset-gpio = <&tlmm 90 0>;
 		qcom,platform-bklight-en-gpio = <&pmi632_gpios 6 0>;
-		qcom,mdss-dsi-t-clk-post = <0x0f>;
-		qcom,mdss-dsi-t-clk-pre = <0x37>;
+		qcom,mdss-dsi-t-clk-post = <0x0e>;
+		qcom,mdss-dsi-t-clk-pre = <0x34>;
 
 		qcom,mdss-dsi-display-timings {
 			timing@0 {
@@ -140,11 +142,11 @@
 				 * at 60 hz, 4 lanes, 24 bpp land within 0.3 khz
 				 * of each other), so the 14nm table is identical. */
 				qcom,mdss-dsi-panel-phy-timings = [
-					26 21 09 0b 06 02 04 a0
-					26 21 09 0b 06 02 04 a0
-					26 21 09 0b 06 02 04 a0
-					26 21 09 0b 06 02 04 a0
-					26 20 0a 0b 06 02 04 a0
+					26 21 09 0b 06 03 04 a0
+					26 21 09 0b 06 03 04 a0
+					26 21 09 0b 06 03 04 a0
+					26 21 09 0b 06 03 04 a0
+					26 20 0a 0b 06 03 04 a0
 				];
 
 				qcom,display-topology = <1 0 1>;
