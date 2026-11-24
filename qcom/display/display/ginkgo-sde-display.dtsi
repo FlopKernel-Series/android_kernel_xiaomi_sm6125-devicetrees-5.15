@@ -1,5 +1,6 @@
 #include "trinket-sde.dtsi"
 #include "dsi-panel-nt36672a-tianma-fhd-video.dtsi"
+#include "dsi-panel-ft8719-huaxing-fhd-video.dtsi"
 
 &dispcc {
 	clocks = <&rpmcc RPM_SMD_XO_CLK_SRC>,
