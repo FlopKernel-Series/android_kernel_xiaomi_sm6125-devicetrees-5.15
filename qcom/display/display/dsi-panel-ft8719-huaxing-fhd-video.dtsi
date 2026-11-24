@@ -83,12 +83,12 @@
 					15 01 00 00 00 00 02 53 24
 					15 01 00 00 00 00 02 55 00
 				];
+				/* no f7 5a a5 95 27 here: that deep standby
+				 * needs a reset the enable sequence does not do */
 				qcom,mdss-dsi-off-command = [
 					15 01 00 00 00 00 02 53 24
 					39 01 00 00 14 00 02 28 00
 					39 01 00 00 78 00 02 10 00
-					39 01 00 00 00 00 02 00 00
-					39 01 00 00 00 00 05 f7 5a a5 95 27
 				];
 				qcom,mdss-dsi-cabc-on-command = [
 					39 01 00 00 00 00 02 55 01
