@@ -10,4 +10,8 @@
 	qcom,msm-id = <394 0x10000>;
 	qcom,board-id = <34 0>;
 
+	aliases {
+		swr1 = &swr1;
+		swr2 = &swr2;
+	};
 };

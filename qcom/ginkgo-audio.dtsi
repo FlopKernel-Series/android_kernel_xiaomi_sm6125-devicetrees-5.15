@@ -248,6 +248,7 @@
 					#size-cells = <0>;
 					qcom,swr_master_id = <3>;
 					qcom,dynamic-port-map-supported = <0>;
+					qcom,swr-clock-stop-mode0 = <1>;
 					swrm-io-base = <0x0a470000 0x0>;
 					interrupts = <0 184 1>;
 					interrupt-names = "swr_master_irq";
@@ -296,6 +297,7 @@
 						<4 LO 0x1>, <5 DSD_L 0x1>,
 						<5 DSD_R 0x2>;
 					qcom,swr-num-dev = <1>;
+					qcom,swr-clock-stop-mode0 = <1>;
 					wcd937x_rx_slave: wcd937x-rx-slave {
 						compatible = "qcom,wcd937x-slave";
 						reg = <0x0 0x01170224>;
@@ -346,9 +348,9 @@
 				qcom,cdc-vdd-buck-voltage = <1800000 1800000>;
 				qcom,cdc-vdd-buck-current = <650000>;
 
-				qcom,cdc-micbias1-mv = <2700>;
-				qcom,cdc-micbias2-mv = <2700>;
-				qcom,cdc-micbias3-mv = <2700>;
+				qcom,cdc-micbias1-mv = <1800>;
+				qcom,cdc-micbias2-mv = <1800>;
+				qcom,cdc-micbias3-mv = <1800>;
 
 				qcom,cdc-static-supplies = "cdc-vdd-ldo-rxtx",
 							   "cdc-vddpx-1";
