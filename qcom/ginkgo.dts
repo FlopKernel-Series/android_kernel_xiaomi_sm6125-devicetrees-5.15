@@ -9,4 +9,5 @@
 	qcom,msm-name = "trinket";
 	qcom,msm-id = <394 0x10000>;
 	qcom,board-id = <34 0>;
+
 };
