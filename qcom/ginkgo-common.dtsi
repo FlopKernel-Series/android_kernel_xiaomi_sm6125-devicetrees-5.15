@@ -5,6 +5,7 @@
 #include "ginkgo-usb.dtsi"
 #include "ginkgo-led.dtsi"
 #include "ginkgo-audio.dtsi"
+#include "ginkgo-battery.dtsi"
 #include "display/display/ginkgo-sde-display.dtsi"
 
 &qcom_cedev {
