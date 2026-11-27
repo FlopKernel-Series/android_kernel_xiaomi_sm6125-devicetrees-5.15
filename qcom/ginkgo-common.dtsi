@@ -12,6 +12,16 @@
 	interrupts = <0 247 4>;
 };
 
+&firmware {
+	android {
+		fstab {
+			vendor {
+				fsmgr_flags = "wait,avb";
+			};
+		};
+	};
+};
+
 &lcdb_ldo_vreg {
 	regulator-always-on;
 	regulator-boot-on;
