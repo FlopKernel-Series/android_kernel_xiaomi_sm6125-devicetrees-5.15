@@ -2,6 +2,7 @@
 #include "ginkgo-regulator.dtsi"
 #include "ginkgo-storage.dtsi"
 #include "ginkgo-touch.dtsi"
+#include "ginkgo-fingerprint.dtsi"
 #include "ginkgo-usb.dtsi"
 #include "ginkgo-led.dtsi"
 #include "ginkgo-audio.dtsi"

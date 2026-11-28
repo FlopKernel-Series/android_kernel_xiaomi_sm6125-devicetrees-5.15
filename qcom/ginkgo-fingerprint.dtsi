@@ -1,0 +1,86 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+&tlmm {
+	pmx_fp_reset_low {
+		fp_reset_low: fp_reset_low {
+			mux {
+				pins = "gpio93";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio93";
+				drive-strength = <2>;
+				bias-disable;
+				output-low;
+			};
+		};
+	};
+
+	pmx_fp_reset_high {
+		fp_reset_high: fp_reset_high {
+			mux {
+				pins = "gpio93";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio93";
+				drive-strength = <2>;
+				bias-disable;
+				output-high;
+			};
+		};
+	};
+
+	pmx_fp_irq {
+		fp_irq: fp_irq {
+			mux {
+				pins = "gpio92";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio92";
+				drive-strength = <2>;
+				bias-pull-down;
+				input-enable;
+			};
+		};
+	};
+};
+
+&soc {
+	goodix_fp: goodix_fp {
+		compatible = "goodix,fingerprint";
+		interrupt-parent = <&tlmm>;
+		interrupts = <92 IRQ_TYPE_EDGE_RISING>;
+		fp-gpio-irq = <&tlmm 92 GPIO_ACTIVE_HIGH>;
+		fp-gpio-reset = <&tlmm 93 GPIO_ACTIVE_HIGH>;
+		vcc_spi-supply = <&pm6125_l9>;
+		vcc_ana-supply = <&pm6125_l9>;
+		vdd_io-supply = <&pm6125_l9>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&fp_irq &fp_reset_high>;
+		status = "okay";
+	};
+
+	fpc1020: fpc1020 {
+		compatible = "fpc,fpc1020";
+		interrupt-parent = <&tlmm>;
+		interrupts = <92 IRQ_TYPE_EDGE_RISING>;
+		fpc,gpio_rst = <&tlmm 93 GPIO_ACTIVE_HIGH>;
+		fpc,gpio_irq = <&tlmm 92 GPIO_ACTIVE_HIGH>;
+		vcc_spi-supply = <&pm6125_l9>;
+		vdd_io-supply = <&pm6125_l9>;
+		vdd_ana-supply = <&pm6125_l9>;
+		fpc,enable-on-boot;
+		pinctrl-names = "fpc1020_reset_reset",
+			"fpc1020_reset_active",
+			"fpc1020_irq_active";
+		pinctrl-0 = <&fp_reset_low>;
+		pinctrl-1 = <&fp_reset_high>;
+		pinctrl-2 = <&fp_irq>;
+		status = "okay";
+	};
+};
