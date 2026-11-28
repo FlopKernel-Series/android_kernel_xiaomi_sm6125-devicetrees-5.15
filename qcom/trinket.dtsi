@@ -2412,6 +2412,7 @@
 };
 
 #include "trinket-qupv3.dtsi"
+#include "trinket-bt.dtsi"
 #include "pmi632.dtsi"
 #include "pm6125.dtsi"
 #include "trinket-usb.dtsi"
