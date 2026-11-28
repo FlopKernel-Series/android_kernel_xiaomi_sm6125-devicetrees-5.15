@@ -1325,6 +1325,12 @@
 		compatible = "qcom,glink";
 	};
 
+	subsys_compat: qcom,msm-subsys-compat {
+		compatible = "qcom,msm-subsys-compat";
+		qcom,subsys-name = "modem", "adsp", "cdsp";
+		qcom,subsys-rproc = <&modem_pas>, <&adsp_pas>, <&cdsp_pas>;
+	};
+
 	modem_pas: remoteproc-mss@6080000 {
 		compatible = "qcom,trinket-modem-pas";
 		reg = <0x6080000 0x100>;
