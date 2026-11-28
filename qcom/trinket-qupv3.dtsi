@@ -297,6 +297,9 @@
 				<&qup_virt MASTER_QUP_CORE_1 &qup_virt  SLAVE_QUP_CORE_1>,
 				<&bimc MASTER_AMPSS_M0 &config_noc SLAVE_QUP_1>,
 				<&system_noc MASTER_QUP_1 &bimc SLAVE_EBI_CH0>;
+			dmas = <&gpi_dma1 0 4 2 64 0>,
+				<&gpi_dma1 1 4 2 64 0>;
+			dma-names = "tx", "rx";
 			pinctrl-names = "default", "active", "sleep", "shutdown";
 			pinctrl-0 = <&qupv3_se9_default_cts>, <&qupv3_se9_default_rx>, <&qupv3_se9_default_rts>,
 				<&qupv3_se9_default_tx>;
@@ -308,6 +311,7 @@
 				<&qupv3_se9_default_tx>;
 			interrupts-extended = <&intc GIC_SPI 312 IRQ_TYPE_LEVEL_HIGH>,
 				<&tlmm 13 IRQ_TYPE_LEVEL_HIGH>;
+			qcom,auto-suspend-disable;
 			qcom,wakeup-byte = <0xFD>;
 			status = "disabled";
 		};
