@@ -2,14 +2,6 @@
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
 
 &soc {
-	qcom,smp2p-modem {
-		smp2p_wlan_1_in: qcom,smp2p-wlan-1-in {
-			qcom,entry-name = "wlan";
-			interrupt-controller;
-			#interrupt-cells = <2>;
-		};
-	};
-
 	icnss: qcom,icnss@C800000 {
 		compatible = "qcom,icnss";
 		reg = <0xC800000 0x800000>,
