@@ -2331,6 +2331,7 @@
 #include "trinket-regulator.dtsi"
 #include "trinket-gdsc.dtsi"
 #include "msm-arm-smmu-trinket.dtsi"
+#include "trinket-vidc.dtsi"
 #include "trinket-gpu.dtsi"
 #include "trinket-coresight.dtsi"
 
