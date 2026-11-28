@@ -2338,6 +2338,7 @@
 #include "trinket-gdsc.dtsi"
 #include "msm-arm-smmu-trinket.dtsi"
 #include "trinket-vidc.dtsi"
+#include "data/ipa_v4.dtsi"
 #include "wlan/trinket-cnss.dtsi"
 #include "trinket-gpu.dtsi"
 #include "trinket-coresight.dtsi"
