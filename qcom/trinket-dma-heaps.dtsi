@@ -17,6 +17,13 @@
 			memory-region = <&qseecom_ta_mem>;
 		};
 
+		qcom,qseecom_ta_uncached {
+			qcom,dma-heap-name = "qcom,qseecom-ta-uncached";
+			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
+			memory-region = <&qseecom_ta_mem>;
+			qcom,uncached-heap;
+		};
+
 		qcom,display {
 			qcom,dma-heap-name = "qcom,display";
 			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
@@ -24,10 +31,25 @@
 			memory-region = <&secure_display_memory>;
 		};
 
+		qcom,display_uncached {
+			qcom,dma-heap-name = "qcom,display-uncached";
+			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
+			qcom,max-align = <9>;
+			memory-region = <&secure_display_memory>;
+			qcom,uncached-heap;
+		};
+
 		qcom,adsp {
 			qcom,dma-heap-name = "qcom,adsp";
 			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
 			memory-region = <&adsp_mem>;
+		};
+
+		qcom,adsp_uncached {
+			qcom,dma-heap-name = "qcom,adsp-uncached";
+			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
+			memory-region = <&adsp_mem>;
+			qcom,uncached-heap;
 		};
 
 		qcom,secure_cdsp {
@@ -41,6 +63,13 @@
 			qcom,dma-heap-name = "qcom,user-contig";
 			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
 			memory-region = <&user_contig_mem>;
+		};
+
+		qcom,user_contig_uncached {
+			qcom,dma-heap-name = "qcom,user-contig-uncached";
+			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
+			memory-region = <&user_contig_mem>;
+			qcom,uncached-heap;
 		};
 
 	};
