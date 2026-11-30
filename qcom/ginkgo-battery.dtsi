@@ -1,3 +1,5 @@
+#include <dt-bindings/iio/qti_power_supply_iio.h>
+
 &soc {
 	mtp_batterydata: qcom,battery-data {
 		qcom,batt-id-range-pct = <15>;
@@ -8,6 +10,7 @@
 };
 
 &pmi632_qg {
+	#io-channel-cells = <1>;
 	io-channels = <&pmi632_vadc ADC5_BAT_THERM_100K_PU>,
 			<&pmi632_vadc ADC5_BAT_ID_100K_PU>;
 	io-channel-names = "batt-therm",
@@ -26,6 +29,7 @@
 	/delete-property/ qcom,hw-connector-mitigation;
 	/delete-property/ qcom,connector-internal-pull-kohm;
 
+	#io-channel-cells = <1>;
 	qcom,battery-data = <&mtp_batterydata>;
 	qcom,fcc-max-ua = <3000000>;
 	qcom,fv-max-uv = <4400000>;
@@ -42,3 +46,13 @@
 	status = "okay";
 };
 
+&flash_led {
+	io-channels = <&pmi632_qg PSY_IIO_RESISTANCE>,
+			<&pmi632_qg PSY_IIO_VOLTAGE_OCV>,
+			<&pmi632_qg PSY_IIO_CURRENT_NOW>,
+			<&pmi632_charger PSY_IIO_FLASH_ACTIVE>;
+	io-channel-names = "rbatt",
+			   "voltage_ocv",
+			   "current_now",
+			   "flash_active";
+};
