@@ -2337,6 +2337,7 @@
 #include "trinket-regulator.dtsi"
 #include "trinket-gdsc.dtsi"
 #include "msm-arm-smmu-trinket.dtsi"
+#include "camera/trinket-camera-smmu.dtsi"
 #include "trinket-vidc.dtsi"
 #include "data/ipa_v4.dtsi"
 #include "wlan/trinket-cnss.dtsi"

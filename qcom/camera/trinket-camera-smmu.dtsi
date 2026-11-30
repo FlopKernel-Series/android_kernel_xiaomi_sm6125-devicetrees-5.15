@@ -1,0 +1,44 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+&soc {
+	cam_smmu: qcom,cam-smmu {
+		compatible = "qcom,msm-cam-smmu";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		status = "disabled";
+
+		vfe {
+			compatible = "qcom,msm-cam-smmu-cb";
+			label = "vfe";
+			iommus = <&apps_smmu 0x420 0x0>,
+				 <&apps_smmu 0x421 0x2>;
+			qcom,iommu-dma-addr-pool = <0x10000000 0x70000000>;
+			qcom,iommu-faults = "stall-disable", "non-fatal";
+			qcom,scratch-buf-support;
+		};
+
+		cpp {
+			compatible = "qcom,msm-cam-smmu-cb";
+			label = "cpp";
+			iommus = <&apps_smmu 0x800 0x0>;
+			qcom,iommu-dma-addr-pool = <0x20000 0x78000000>;
+			qcom,iommu-faults = "stall-disable", "non-fatal";
+		};
+
+		jpeg-enc0 {
+			compatible = "qcom,msm-cam-smmu-cb";
+			label = "jpeg_enc0";
+			iommus = <&apps_smmu 0x820 0x0>;
+			qcom,iommu-dma-addr-pool = <0x20000 0x78000000>;
+			qcom,iommu-faults = "non-fatal";
+		};
+
+		jpeg-dma {
+			compatible = "qcom,msm-cam-smmu-cb";
+			label = "jpeg_dma";
+			iommus = <&apps_smmu 0x821 0x0>;
+			qcom,iommu-dma-addr-pool = <0x20000 0x78000000>;
+			qcom,iommu-faults = "non-fatal";
+		};
+	};
+};

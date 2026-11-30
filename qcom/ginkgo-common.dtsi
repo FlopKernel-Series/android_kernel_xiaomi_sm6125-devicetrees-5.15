@@ -8,6 +8,9 @@
 #include "ginkgo-audio.dtsi"
 #include "ginkgo-battery.dtsi"
 #include "display/display/ginkgo-sde-display.dtsi"
+#include "camera/trinket-camera.dtsi"
+#include "camera/trinket-camera-sensor-idp.dtsi"
+#include "camera/ginkgo-trinket-camera.dtsi"
 
 &qcom_cedev {
 	interrupts = <0 247 4>;
