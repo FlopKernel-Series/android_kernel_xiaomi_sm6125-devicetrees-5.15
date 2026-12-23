@@ -247,7 +247,7 @@ trinket-dtb-$(CONFIG_ARCH_TRINKET) += \
 trinket-overlays-dtb-$(CONFIG_ARCH_TRINKET) += $(TRINKET_BOARDS) $(TRINKET_BASE_DTB)
 dtb-y += $(trinket-dtb-y)
 
-ginkgo-dtb-$(CONFIG_ARCH_TRINKET) += ginkgo.dtb
+ginkgo-dtb-$(CONFIG_ARCH_TRINKET) += ginkgo.dtb trinket.dtb ginkgo-overlay.dtbo
 dtb-y += $(ginkgo-dtb-y)
 
 kaka-dtb-$(CONFIG_ARCH_KAKA) += kaka-rumi.dtb

@@ -3,6 +3,9 @@
 #include "trinket.dtsi"
 
 / {
+	model = "Qualcomm Technologies, Inc. TRINKET SoC";
 	compatible = "qcom,trinket";
+	qcom,msm-id = <394 0x10000>;
+	qcom,msm-name = "trinket";
 	qcom,board-id = <0 0>;
 };

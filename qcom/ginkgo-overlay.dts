@@ -1,0 +1,33 @@
+/dts-v1/;
+/plugin/;
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/clock/qcom,rpmcc.h>
+#include <dt-bindings/clock/qcom,dispcc-trinket.h>
+#include <dt-bindings/clock/qcom,gcc-trinket.h>
+#include <dt-bindings/clock/qcom,gpucc-trinket.h>
+#include <dt-bindings/clock/qcom,videocc-trinket.h>
+#include <dt-bindings/interconnect/qcom,icc.h>
+#include <dt-bindings/interconnect/qcom,trinket.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/iio/qcom,spmi-vadc.h>
+#include <dt-bindings/input/input.h>
+
+#include "ginkgo-common.dtsi"
+
+/ {
+	model = "Xiaomi Redmi Note 8 / 8T";
+	compatible = "xiaomi,ginkgo", "xiaomi,willow", "qcom,trinket";
+	qcom,msm-name = "trinket";
+	qcom,msm-id = <394 0x10000>;
+	qcom,board-id = <34 0>;
+
+	fragment@aliases {
+		target-path = "/aliases";
+		__overlay__ {
+			swr1 = "/soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/rx-macro@0a440000/rx_swr_master";
+			swr2 = "/soc/qcom,msm-audio-apr/qcom,q6core-audio/bolero-cdc/tx-macro@0a460000/tx_swr_master";
+		};
+	};
+};
