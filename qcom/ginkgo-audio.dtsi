@@ -247,6 +247,7 @@
 					#address-cells = <2>;
 					#size-cells = <0>;
 					qcom,swr_master_id = <3>;
+					qcom,swr-master-version = <0x01050001>;
 					qcom,dynamic-port-map-supported = <0>;
 					qcom,swr-clock-stop-mode0 = <1>;
 					swrm-io-base = <0x0a470000 0x0>;
@@ -286,6 +287,7 @@
 					#address-cells = <2>;
 					#size-cells = <0>;
 					qcom,swr_master_id = <2>;
+					qcom,swr-master-version = <0x01050001>;
 					qcom,dynamic-port-map-supported = <0>;
 					swrm-io-base = <0x0a450000 0x0>;
 					interrupts = <0 188 1>;
