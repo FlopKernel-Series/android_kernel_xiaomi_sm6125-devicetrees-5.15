@@ -5,6 +5,7 @@
 &soc {
 	mdss_mdp: qcom,mdss_mdp@5e00000 {
 		compatible = "qcom,sde-kms";
+		#list-cells = <1>;
 		reg = <0x5e00000 0x84208>,
 		      <0x5eb0000 0x2008>,
 		      <0x5eac000 0x214>;
@@ -282,6 +283,70 @@
 			};
 		};
 
+	};
+
+	mdss_rotator: qcom,mdss_rotator@5e00000 {
+		compatible = "qcom,sde_rotator";
+		reg = <0x5e00000 0xac000>,
+		      <0x5eb0000 0x2008>;
+		reg-names = "mdp_phys",
+			    "rot_vbif_phys";
+
+		#list-cells = <1>;
+
+		qcom,mdss-rot-mode = <1>;
+		qcom,mdss-highest-bank-bit = <0x1>;
+		qcom,sde-ubwc-malsize = <0x1>;
+		qcom,sde-ubwc_swizzle = <0x1>;
+
+		interconnects = <&mmrt_virt MASTER_MDP_PORT0
+					&mmrt_virt SLAVE_SNOC_BIMC_RT>,
+				<&bimc MASTER_AMPSS_M0
+					&config_noc SLAVE_DISPLAY_THROTTLE_CFG>;
+		interconnect-names = "qcom,rot-data-bus0",
+				     "qcom,sde-reg-bus";
+
+		rot-vdd-supply = <&mdss_core_gdsc>;
+		qcom,supply-names = "rot-vdd";
+
+		clocks =
+			<&gcc GCC_DISP_HF_AXI_CLK>,
+			<&dispcc DISP_CC_MDSS_AHB_CLK>,
+			<&dispcc DISP_CC_MDSS_ROT_CLK>;
+		clock-names = "axi_clk",
+			"iface_clk", "rot_clk";
+		clock-rate = <0 0 192000000>;
+		clock-max-rate = <0 0 307200000>;
+
+		interrupt-parent = <&mdss_mdp>;
+		interrupts = <2 0>;
+
+		power-domains = <&mdss_mdp>;
+
+		qcom,mdss-rot-parent = <&mdss_mdp 0>;
+		qcom,mdss-rot-xin-id = <10 11>;
+
+		qcom,mdss-rot-vbif-qos-setting = <3 3 4 4 5 5 6 6>;
+		qcom,mdss-rot-cdp-setting = <1 1>;
+		qcom,mdss-rot-qos-lut = <0x0 0x0 0x0 0x0>;
+		qcom,mdss-rot-danger-lut = <0x0 0x0>;
+		qcom,mdss-rot-safe-lut = <0x0000ffff 0x0000ffff>;
+
+		qcom,mdss-default-ot-rd-limit = <32>;
+		qcom,mdss-default-ot-wr-limit = <32>;
+
+		smmu_rot_unsec: qcom,smmu_rot_unsec_cb {
+			compatible = "qcom,smmu_sde_rot_unsec";
+			iommus = <&apps_smmu 0x402 0x0>;
+			qcom,iommu-dma-addr-pool = <0x00020000 0xfe1e0000>;
+			qcom,iommu-faults = "non-fatal";
+		};
+
+		smmu_rot_sec: qcom,smmu_rot_sec_cb {
+			compatible = "qcom,smmu_sde_rot_sec";
+			iommus = <&apps_smmu 0x403 0x0>;
+			qcom,iommu-dma-addr-pool = <0x00020000 0xfffe0000>;
+		};
 	};
 
 	mdss_dsi0: qcom,mdss_dsi_ctrl0@5e94000 {
