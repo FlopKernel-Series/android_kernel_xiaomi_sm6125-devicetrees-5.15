@@ -46,7 +46,7 @@
 };
 
 &{/chosen} {
-	bootargs = "firmware_class.path=/vendor/firmware,/vendor/firmware_mnt/image";
+	bootargs = "firmware_class.path=/vendor/firmware,/vendor/firmware_mnt/image ssbd=force-on";
 };
 
 /* the volume keys are pmic gpios, only power is a resin key */
