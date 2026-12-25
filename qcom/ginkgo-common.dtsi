@@ -3,6 +3,7 @@
 #include "ginkgo-storage.dtsi"
 #include "ginkgo-touch.dtsi"
 #include "ginkgo-fingerprint.dtsi"
+#include "ginkgo-nfc.dtsi"
 #include "ginkgo-usb.dtsi"
 #include "ginkgo-led.dtsi"
 #include "ginkgo-audio.dtsi"
