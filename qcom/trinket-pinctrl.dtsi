@@ -1155,7 +1155,7 @@
 		tx_swr_data1_sleep: tx_swr_data1_sleep {
 			mux {
 				pins = "gpio107";
-				function = "swr_tx";
+				function = "gpio";
 			};
 
 			config {
