@@ -46,7 +46,7 @@
 };
 
 &{/chosen} {
-	bootargs = "firmware_class.path=/vendor/firmware";
+	bootargs = "firmware_class.path=/vendor/firmware,/vendor/firmware_mnt/image";
 };
 
 /* the volume keys are pmic gpios, only power is a resin key */
