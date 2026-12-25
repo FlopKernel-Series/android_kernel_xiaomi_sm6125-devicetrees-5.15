@@ -46,7 +46,7 @@
 };
 
 &{/chosen} {
-	bootargs = "firmware_class.path=/vendor/firmware,/vendor/firmware_mnt/image ssbd=force-on";
+	bootargs = "firmware_class.path=/vendor/firmware,/vendor/firmware_mnt/image ssbd=force-on rcupdate.rcu_expedited=1 rcu_nocbs=0-7";
 };
 
 /* the volume keys are pmic gpios, only power is a resin key */
