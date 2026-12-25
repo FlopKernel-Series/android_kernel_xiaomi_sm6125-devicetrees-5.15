@@ -32,6 +32,7 @@
 
 	#io-channel-cells = <1>;
 	qcom,battery-data = <&mtp_batterydata>;
+	dpdm-supply = <&qusb_phy0>;
 	qcom,suspend-input-on-debug-batt;
 	qcom,charger-temp-max = <800>;
 	qcom,smb-temp-max = <800>;
