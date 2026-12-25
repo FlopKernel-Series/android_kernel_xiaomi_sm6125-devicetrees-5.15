@@ -2,6 +2,19 @@
 	status = "okay";
 };
 
+&slim_qca {
+	status = "okay";
+	ngd@1 {
+		reg = <3>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		slimbus: btfmslim-driver {
+			compatible = "slim217,221";
+			reg = <1 0>;
+		};
+	};
+};
+
 &soc {
 	bluetooth: bt_wcn3990 {
 		compatible = "qca,wcn3990";
