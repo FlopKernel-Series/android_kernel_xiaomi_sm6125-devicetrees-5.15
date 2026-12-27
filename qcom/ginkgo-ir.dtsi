@@ -10,7 +10,7 @@
 		compatible = "ir-spi-led", "xiaomi,ginkgo-ir-spidev";
 		reg = <1>; /* Chip select 0 */
 
-		duty-cycle = <30>;
+		duty-cycle = /bits/ 8 <30>;
 		spi-max-frequency = <1000000>;
 	};
 };
