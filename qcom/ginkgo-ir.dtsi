@@ -1,0 +1,16 @@
+&qupv3_se8_spi {
+	compatible = "qcom,geni-spi";
+	clock-names = "se";
+	pinctrl-1 = <&qupv3_se8_spi_active>;
+	/delete-property/ dmas;
+	/delete-property/ dma-names;
+	status = "okay";
+
+	irled@1 {
+		compatible = "ir-spi-led", "xiaomi,ginkgo-ir-spidev";
+		reg = <1>; /* Chip select 0 */
+
+		duty-cycle = <30>;
+		spi-max-frequency = <1000000>;
+	};
+};
