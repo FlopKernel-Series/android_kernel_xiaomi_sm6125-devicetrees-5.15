@@ -3,5 +3,6 @@
 		status = "ok";
 		compatible = "qcom,fm_inside_lan";
 		vdd_io-supply = <&L21A>;
+		qcom,fm-lan-gpios = <&tlmm 97 0>;
 	};
 };
