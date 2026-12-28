@@ -97,6 +97,8 @@
 		qcom,pm-qos-active-latency = <422>;
 		qcom,pm-qos-wakeup-latency = <422>;
 
+		qcom,disable-wake-on-touch;
+
 		/* Enable context aware freq. scaling */
 		qcom,enable-ca-jump;
 		/* Context aware jump busy penalty in us */
