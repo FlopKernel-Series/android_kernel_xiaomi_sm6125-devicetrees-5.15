@@ -29,21 +29,6 @@
 	};
 };
 
-&lcdb_ldo_vreg {
-	regulator-always-on;
-	regulator-boot-on;
-};
-
-&lcdb_ncp_vreg {
-	regulator-always-on;
-	regulator-boot-on;
-};
-
-&lcdb_bst_vreg {
-	regulator-always-on;
-	regulator-boot-on;
-};
-
 &skin_therm_default {
 	pins = "gpio2";
 };
